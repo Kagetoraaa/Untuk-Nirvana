@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Spesial</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe3e3, #ffd3f0);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      position: relative;
+      width: 320px;
+    }
+
+    /* Amplop */
+    .envelope {
+      width: 100%;
+      height: 220px;
+      background: #ff9aa2;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: #ffb3c1;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 0.8s ease;
+      transform-origin: top;
+    }
+
+    .opened .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Isi Surat */
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      height: 0;
+      opacity: 0;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow-y: auto;
+      transition: all 1s ease;
+    }
+
+    .show-letter {
+      height: 70vh;
+      opacity: 1;
+      top: 55%;
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .letter::-webkit-scrollbar-thumb {
+      background: #ff7b97;
+      border-radius: 10px;
+    }
+
+    h2 { text-align: center; margin-bottom: 10px; }
+    p { line-height: 1.6; }
+
+  </style>
+</head>
+<audio id="bg-music" autoplay loop>
+    <source src="music3.mp3" type="audio/mpeg" />
+  </audio>
+<body>
+
+  <div class="container">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+    </div>
+    <div class="letter" id="letter">
+      <h2>For You, Xanthia</h2>
+      <p>
+        Amsal 17:17<br><br>
+Aku tidak gusar akan perbedaan di antara kita,
+<br>
+sebab sejak mula aku tahu
+<br>
+yang berharga bukanlah keserupaan,
+<br>
+melainkan kehadiranmu
+<br>
+yang sunyi-sunyinya mampu meredakan riuh dalam hatiku.
+<br>
+<br>
+Engkaulah yang kupedulikan.
+<br>
+Lebih dari yang pernah terucap,
+<br>
+lebih dari yang sempat kutunjukkan.
+<br>
+Namun sayang, lidahku sering kelu
+<br>
+di hadapan perasaanku sendiri.
+<br>
+Ada getar yang tak sanggup kuterjemahkan,
+<br>
+hingga aku memilih diam
+<br>
+ketika seharusnya aku berkata jujur.
+<br>
+<br>
+Barangkali sebabnya sederhana
+<br>
+aku terlalu lama berjalan seorang diri,
+<br>
+terlalu akrab dengan kesunyian,
+<br>
+hingga ketika engkau datang menawarkan hangat,
+<br>
+aku gagap,
+<br>
+tak pandai menyambut,
+<br>
+tak lihai memelihara kebahagiaan
+<br>
+yang sesungguhnya kuharapkan.
+<br>
+<br>
+Kelemahanku menjadi sumber resahmu,
+<br>
+aku tahu.
+<br>
+Kegugupan yang tak kunjung berdamai,
+<br>
+ketakutan yang tak selesai kutundukkan.
+<br>
+Bukan alasan,
+<br>
+sekadar sebab yang membuatku tampak tak acuh
+<br>
+padahal hatiku justru gemetar
+<br>
+karena sungguh menginginkanmu tetap baik-baik saja.
+<br>
+<br>
+Dan pada waktu
+<br>
+aku seharusnya mengucapkan
+<br>
+“Engkaulah anugerah terbaik
+<br>
+yang pernah dipercayakan semesta kepadaku,”
+<br>
+aku justru bersembunyi di balik senda gurau,
+<br>
+menutup haru dengan candaan,
+<br>
+seolah aku tak tahu betapa tulusnya engkau mencinta.
+<br>
+<br>
+Padahal, sesungguhnya,
+<br>
+aku hanya takut melihatmu terluka
+<br>
+oleh seseorang sepertiku
+<br>
+takut engkau menyimpan duka
+<br>
+yang aku tak mampu obati
+<br>
+takut kasihmu retak
+<br>
+oleh ketidaksiapan hatiku sendiri.
+<br>
+<br>
+Namun, izinkan satu kejujuran berdiri tegak di sini
+<br>
+engkau berarti.
+<br>
+Bukan sekadar hadir,
+<br>
+melainkan tinggal
+<br>
+di sudut-sudut hati yang tak mampu kusebutkan sebelumnya.
+<br>
+<br>
+Dan sekalipun jalan kita kini menghulur jarak,
+<br>
+sekalipun waktu mengalihkan arah,
+<br>
+rasa itu tak runtuh.
+<br>
+Engkau tetap satu nama
+<br>
+yang kusebut dalam diam,
+<br>
+yang kuingat dengan takzim,
+<br>
+yang kuletakkan dengan hormat
+<br>
+di antara hal-hal yang pernah mengubah diriku
+<br>
+menjadi sedikit lebih baik.
+<br>
+<br>
+Karena sungguh,
+<br>
+ada perjumpaan yang tak dapat disangkal nilainya,
+<br>
+walau takdir meminta kita berpisah arahnya.
+<br>
+Dan engkau,
+<br>
+tanpa pernah engkau sadari sepenuhnya,
+<br>
+adalah salah satu di antaranya.
+<br>
+<br>
+<a href="https://vt.tiktok.com/ZSfnfGXBD/">Click Me</a>
+        <br>
+        <br>
+        You are matter to me Xan, a lot.
+        <br>
+        Aku bukannya kecintaan or something like that,
+        <br>
+        kamu bener-bener bikin aku berubah, jadi pribadi yang lebih baik.
+        <br>
+        That's why you were important for me Xan.
+        <br>
+        <br>
+        I know that there's a lot of things happened on your life right now,
+        <br>
+        Aku tau kalau kamu selalu usahain yang terbaik
+        <br>
+        tapi terkadang masi aja dibilang salah
+        <br>
+        terkadang masi ndak dianggap.
+        <br>
+        Kalau suatu saat kamu ngerasa ngga ada yang peduli
+        <br>
+        kamu ngerasa sendiri
+        <br>
+        remember me,
+        <br>
+        mau kamu jadi seperti apa pun aku masih peduli
+        <br>
+        aku ga akan lelah buat bantu,
+        <br>
+        buat nuntun
+        <br>
+        buat nyadarin kamu
+        <br>
+        emang dhamar pernah nyerah jir? wkwkwk
+        <br>
+        Kalau ada sesuatu, please
+        <br>
+        Ndak perlu gengsi atau sungkan
+        <br>
+        just let me know if you need help
+        <br>
+        I will always be there
+        <br>
+        for you
+        <br>
+        <br>
+        Amsal 23:180
+        <br>
+        <br>
+        Thank you for everything
+        <br>
+        and
+        <br>
+        Sorry..
+        <br>
+        <br>
+        Good luck kedepannya yak!
+        <br>
+        I hope if we meet again
+        <br>
+        We are at our best version
+        <br>
+        Because right now, Im trying my best
+        <br>
+        to be the Raditya Dhamar Alfikri you once know.
+        <br>
+        Bedanya sekarang kristen, WKWKWKWK
+        <br>
+        <br>
+        May God always Bless you and your family Xan.
+        <br>
+        <a href="index.html">a little gift</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("opened");
+      setTimeout(() => {
+        letter.classList.add("show-letter");
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Spesial</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe3e3, #ffd3f0);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      position: relative;
+      width: 320px;
+    }
+
+    /* Amplop */
+    .envelope {
+      width: 100%;
+      height: 220px;
+      background: #ff9aa2;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: #ffb3c1;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 0.8s ease;
+      transform-origin: top;
+    }
+
+    .opened .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Isi Surat */
+    .letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      height: 0;
+      opacity: 0;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow-y: auto;
+      transition: all 1s ease;
+    }
+
+    .show-letter {
+      height: 70vh;
+      opacity: 1;
+      top: 55%;
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .letter::-webkit-scrollbar-thumb {
+      background: #ff7b97;
+      border-radius: 10px;
+    }
+
+    h2 { text-align: center; margin-bottom: 10px; }
+    p { line-height: 1.6; }
+
+  </style>
+</head>
+<audio id="bg-music" loop>
+    <source src="Music3.mp3" type="audio/mpeg" />
+  </audio>
+<body>
+
+  <div class="container">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+    </div>
+    <div class="letter" id="letter">
+      <h2>For You, Dewi Nirvana</h2>
+      <p>
+        Haloo Vanaa,<br><br>
+Jujur ya, dari tadi aku kepikiran terus dan rasanya nggak tenang sama sekali. Makanya aku ngerasa perlu banget ngomong ini ke kamu. Aku bener-bener mau minta maaf.
+<br>
+<br>
+Aku ngerasa bersalah karena semalam kita main ML bareng sampai larut. Harusnya aku lebih peka, lebih mikir kalau kamu besok kerja. Harusnya aku bisa ngingetin atau ngajak berhenti lebih awal. Tapi aku malah ikut keasyikan, dan akhirnya kamu yang kena dampaknya. Pas aku tahu kamu jadi telat dan badmood, rasanya langsung nyesek karena aku tahu aku ikut ambil bagian di situ.
+<br>
+<br>
+Terus soal pagi tadi, aku juga minta maaf karena aku nggak baca pesan kamu dan baru bales siang. Bukan karena aku nggak peduli atau sengaja ngilang. Tapi tetap aja, aku sadar di saat kamu lagi capek, stres, dan mungkin kesel sama keadaan, aku nggak ada di situ buat ngerespon. Dan itu salahku.
+<br>
+<br>
+Aku nggak mau nyari alasan. Aku cuma pengen kamu tahu kalau aku bener-bener nyesel dan kepikiran soal ini. Aku nggak pernah ada niat bikin kamu susah atau ngerusak hari kamu. Justru karena aku nyaman dan seneng main sama kamu, aku jadi lupa buat jaga batas. Dan itu pelajaran buat aku.
+<br>
+<br>
+Aku juga pengen bilang satu hal penting: tolong jangan terlalu nyalahin diri kamu sendiri. Kamu manusia, capek itu wajar, khilaf itu bisa kejadian ke siapa aja. Satu kesalahan nggak bikin kamu jadi orang yang gagal atau nggak bertanggung jawab. Kamu udah berusaha sejauh ini, dan itu nggak hilang cuma gara-gara satu pagi yang berat.
+<br>
+<br>
+Kalau sekarang kamu lagi ngerasa stres, kesel, atau lelah banget, itu valid. Kamu berhak ngerasa kayak gitu. Tapi pelan-pelan yaa, jangan dipendem sendirian. Kadang hidup emang lagi nggak ramah, dan hari ini mungkin salah satunya. Tapi bukan berarti kamu lemah. Justru karena kamu masih bertahan dan tetap jalan, itu tandanya kamu kuatt.
+<br>
+<br>
+Aku ngerti kalau kamu lagi badmood dan mungkin butuh waktu. Aku nggak maksa kamu buat langsung baik-baik aja atau langsung bales panjang. Aku cuma pengen kamu tahu kalau aku ada, dan aku peduli.
+<br>
+<br>
+Ke depannya, aku bakal lebih jaga sikap, lebih peka sama kondisi kamu, dan nggak mau ngulang kesalahan yang sama. Aku pengen jadi temen yang nggak cuma seru diajak main, tapi juga bisa diajak saling jaga, saling ngerti, dan saling ngingetin.
+<br>
+<br>
+Sekali lagi, maaf ya… bener-bener maaf.
+Semoga pelan-pelan hati kamu bisa lebih ringan. Jangan terlalu keras sama diri kamu sendiri. Kamu nggak sendirian, dan kamu nggak seburuk itu. Hari ini berat, tapi kamu tetap orang baik cuma kebetulan lagi capek aja. Be prouf of yourself for today okeii?
+<br>
+<br>
+TETAP SEMANGATT YAA DEWI NIRVANAA!!!
+<br>
+May God Bless You Always!
+        <br>
+        <br>
+        <a href="utama.html">I have a little gift for you!</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+const music = document.getElementById("bg-music");
+
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("opened");
+      setTimeout(() => {
+        letter.classList.add("show-letter");
+      }, 600);
+    });
+    
+envelope.addEventListener("click", () => {
+    envelope.classList.add("opened");
+
+    // Play music setelah user klik
+    music.play().catch(err => {
+      console.log("Music blocked:", err);
+    });
+
+    setTimeout(() => {
+      letter.classList.add("show-letter");
+    }, 600);
+  });
+  </script>
+
+</body>
+</html>
